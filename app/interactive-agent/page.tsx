@@ -375,7 +375,7 @@ export default function InteractiveAgentPage() {
               模型设置
             </Button>
             <Button asChild variant="outline" className="bg-white/80 backdrop-blur border-blue-200 hover:bg-blue-50">
-              <a href="https://futtcm0cbr4u.meoo.zone/" target="_blank" rel="noopener noreferrer">
+              <a href="https://stoneky666.github.io/MathViz/" target="_blank" rel="noopener noreferrer">
                 返回首页
               </a>
             </Button>

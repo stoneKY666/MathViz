@@ -12,7 +12,8 @@ import nextTs from 'eslint-config-next/typescript';
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
-  globalIgnores(['.next/**', 'out/**', 'build/**', 'next-env.d.ts']),
+  { files: ['scripts/*.js'], rules: { '@typescript-eslint/no-require-imports': 'off' } },
+  globalIgnores(['site/dist/**', '.next/**', 'out/**', 'build/**', 'next-env.d.ts']),
   {
     rules: {
       '@next/next/no-img-element': 'off',

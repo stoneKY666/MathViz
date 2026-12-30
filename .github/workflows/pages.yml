@@ -1,0 +1,16 @@
+name: Deploy Pages
+on:
+  workflow_call:
+jobs:
+  deploy:
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    concurrency: pages
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4

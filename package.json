@@ -10,7 +10,10 @@
     "build": "bash build.sh",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "site:build": "node --import tsx site/build.ts && node site/check.mjs",
+    "site:preview": "vite preview --base /MathViz/ --outDir site/dist",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^3.0.23",
@@ -57,6 +60,7 @@
     "tailwindcss": "^4.1.14",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
+    "vite": "8.0.9",
     "vitest": "^4.1.0"
   }
 }

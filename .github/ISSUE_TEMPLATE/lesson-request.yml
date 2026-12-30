@@ -1,0 +1,25 @@
+name: 推荐选题
+description: 推荐一个值得做成动画的教学难点。
+title: "【推荐选题】"
+body:
+  - type: markdown
+    attributes:
+      value: 这里的内容公开可见。请勿填写学生个人信息、密钥或未脱敏的日志。安全问题请参考 SECURITY.md 私下报告。
+  - type: textarea
+    id: field0
+    attributes:
+      label: 学科、年级和概念名称
+    validations:
+      required: true
+  - type: textarea
+    id: field1
+    attributes:
+      label: 希望学生通过操作发现什么规律？
+    validations:
+      required: true
+  - type: textarea
+    id: field2
+    attributes:
+      label: 想调节哪些参数？
+    validations:
+      required: false

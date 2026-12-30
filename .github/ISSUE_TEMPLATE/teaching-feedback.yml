@@ -1,0 +1,25 @@
+name: 教学反馈
+description: 告诉我们一次课堂使用中的体验。
+title: "【教学反馈】"
+body:
+  - type: markdown
+    attributes:
+      value: 这里的内容公开可见。请勿填写学生个人信息、密钥或未脱敏的日志。安全问题请参考 SECURITY.md 私下报告。
+  - type: textarea
+    id: field0
+    attributes:
+      label: 哪节课、哪个年级？
+    validations:
+      required: true
+  - type: textarea
+    id: field1
+    attributes:
+      label: 哪个操作有帮助，或在哪一步遇到了问题？
+    validations:
+      required: true
+  - type: textarea
+    id: field2
+    attributes:
+      label: 你希望怎样改进？
+    validations:
+      required: false

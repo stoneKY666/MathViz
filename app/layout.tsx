@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   title: 'MathViz - 数学学习AI动画助手',
   description: '输入数学概念即可生成交互式动画网页，让抽象的数学知识变得生动直观。',
   icons: {
-    icon: '/favicon.png',
+    icon: '/mathviz.svg',
   },
 };
 

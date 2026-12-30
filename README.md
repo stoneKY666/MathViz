@@ -1,240 +1,89 @@
-# MathViz
+# MathViz · 让抽象的知识动起来
 
-![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
-![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)
-![React](https://img.shields.io/badge/React-19-61DAFB.svg)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-blue.svg)
+[![MathViz](site/public/cover.png)](https://stoneky666.github.io/MathViz/)
 
-**将抽象的数学与科学概念，变为可交互的动画可视化。**
+[![CI](https://github.com/stoneKY666/MathViz/actions/workflows/ci.yml/badge.svg)](https://github.com/stoneKY666/MathViz/actions/workflows/ci.yml)
+[![License MIT](https://img.shields.io/badge/License-MIT-007f79)](LICENSE)
+[English](README_EN.md)
 
-输入一个概念名称（如 "Fourier Transform"），AI 自动生成带动画、参数控制和 KaTeX 公式渲染的独立 HTML 页面。
+**[打开互动课堂](https://stoneky666.github.io/MathViz/)　·　[打包下载三节课](https://github.com/stoneKY666/MathViz/releases/download/v0.1.0/MathViz-lessons.zip)　·　[用 AI 制作新课件](docs/deployment.md)**
 
-> Language / 语言: **[中文](#-快速开始)** | **[English](#-quick-start)**
+MathViz 为初高中老师和科普创作者提供可直接投屏的数学与物理动画。精选课件无需登录和 API Key。想教其他主题？在本地运行生成器，输入一个概念即可生成可交互的 HTML。
 
-![MathViz Cover](./assets/封面.png)
+## 先让学生猜一次
 
-<p align="center">
-  <img src="./assets/pixel-art-hero.svg" alt="MathViz 像素艺术" width="630"/>
-</p>
+把 y = ax² 的 a 从 1 改成 2，开口会变宽还是变窄？再把它换成 −2，哪些性质变了？
 
----
+[![拖动二次项系数，观察开口宽度和方向](assets/interactive.gif)](https://stoneky666.github.io/MathViz/quadratic/)
 
-## ✨ 功能亮点
+## 精选课堂
 
-- **一句话生成** — 输入概念名称，AI 自动完成建模、编码、质量校验全流程
-- **交互式动画** — 支持参数调节、播放控制、实时响应的动态可视化
-- **多 AI 服务商** — 支持 OpenAI / Anthropic / Google / DeepSeek / Qwen 等 11+ 服务商
-- **即开即用** — 生成结果为独立 HTML 文件，无需任何依赖即可分享与使用
-- **中英双语** — 完整的中英文界面支持
+| 点击预览进入课堂 | 试一试 | 离线课件 |
+| --- | --- | --- |
+| [![二次函数](site/public/quadratic.png)](https://stoneky666.github.io/MathViz/quadratic/) | **[二次函数](https://stoneky666.github.io/MathViz/quadratic/)** 初中数学<br>调节 a、h、k，观察开口与顶点 | [下载 HTML](https://github.com/stoneKY666/MathViz/releases/download/v0.1.0/quadratic.html) |
+| [![凸透镜成像](site/public/lens.png)](https://stoneky666.github.io/MathViz/lens/) | **[凸透镜成像](https://stoneky666.github.io/MathViz/lens/)** 初中物理<br>把物体拖过焦点，比较实像和虚像 | [下载 HTML](https://github.com/stoneKY666/MathViz/releases/download/v0.1.0/lens.html) |
+| [![斜抛运动](site/public/projectile.png)](https://stoneky666.github.io/MathViz/projectile/) | **[斜抛运动](https://stoneky666.github.io/MathViz/projectile/)** 高中物理<br>比较 30°、45°、60° 的射程 | [下载 HTML](https://github.com/stoneKY666/MathViz/releases/download/v0.1.0/projectile.html) |
 
-## 🚀 快速开始
+1. 备课时打开案例，按右侧的三个步骤试讲。点击「复制链接」即可分享单节课。
+2. 在教室电脑上双击已下载的 HTML，用浏览器打开后点「全屏」。断网仍可演示。
+3. 先请学生预测，再拖动参数验证。用「重置」回到最初状态。
 
-### 环境要求
+[教师使用指南](docs/teaching-guide.md) · [反馈一次课堂体验](https://github.com/stoneKY666/MathViz/issues/new?template=teaching-feedback.yml) · [推荐下一个选题](https://github.com/stoneKY666/MathViz/issues/new?template=lesson-request.yml)
 
-- Node.js 18+
-- pnpm（推荐）或 npm / yarn
+## 用 AI 制作自己的课件
 
-### 安装与运行
+使用 Node.js 22.12+ 和 pnpm 10。Next.js 应用最低要求为 Node.js 20.9，构建静态站还需满足 Vite 的版本要求。
 
 ```bash
-git clone https://github.com/yangjinshi16-create/MathViz.git
+git clone https://github.com/stoneKY666/MathViz.git
 cd MathViz
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-打开 http://localhost:3000 即可使用。
+打开 [localhost:3000](http://localhost:3000)，在模型设置中选择服务商、填写密钥并验证。支持 OpenAI、Anthropic、Google、DeepSeek、Qwen 等服务商。请只在可信的服务上配置密钥。
 
-### 部署地址
+> **试试这个选题**　输入「单摆」，说明小角度近似，要求同步显示摆球和位移曲线，让学生能修改摆长、暂停和重置。
 
-**https://futtcm0cbr4u.meoo.zone/**
+预览生成结果，核对公式与极端参数，再点击下载 HTML。AI 生成的页面可能依赖 KaTeX 等 CDN 资源，上课前请断网测试。
 
-## 📖 使用方式
+<details><summary>查看输入与预览截图</summary>
 
-### 1. 配置 AI 服务商
+![输入概念](assets/案例.png)
+![生成结果预览](assets/案例2.png)
 
-在设置面板中填入 API Key 和 Base URL，点击验证即可使用。
+</details>
 
-![使用界面 - API 配置](./assets/使用界面.png)
+## 如何工作
 
-### 2. 输入概念，生成可视化
+```mermaid
+flowchart LR
+  A[教学概念] --> B[科学建模] --> C[生成 HTML] --> F[公式后处理] --> D{结构与脚本检查}
+  D -->|通过| G[预览与导出]
+  D -->|首次未通过| E[修复一次] --> F
+  D -->|仍未通过| H[返回诊断信息]
+```
 
-选择服务商与模型，输入概念名称（必填），可选填写学科、概述、设计想法和关键知识点。
+精选课堂由独立的 TypeScript 模型和 SVG 图形驱动。AI 生成器使用 Next.js、React 和多模型 SDK。详见[架构说明](docs/architecture.md)与[部署指南](docs/deployment.md)。
 
-![使用案例 - 输入与生成](./assets/案例.png)
+| 命令 | 用途 |
+| --- | --- |
+| `pnpm site:build`、`pnpm site:preview` | 构建课件，在本机预览 /MathViz/ |
+| `pnpm lint`、`pnpm typecheck`、`pnpm test` | 检查代码和教学模型 |
+| `pnpm build` | 构建 Next.js 应用 |
 
-### 3. 预览与导出
+### Codex Skill
 
-生成完成后在右侧预览交互式动画，点击"Download HTML"导出为独立 HTML 文件。
-
-![使用案例 - 渲染预览](./assets/案例2.png)
-
-## 🏗️ 技术栈
-
-| 类别 | 技术 |
-|------|------|
-| 框架 | Next.js 16 (App Router, Turbopack) |
-| 前端 | React 19, TypeScript 5 |
-| UI | Radix UI, shadcn/ui, Tailwind CSS 4 |
-| AI | Vercel AI SDK, OpenAI SDK |
-| 状态管理 | Zustand (localStorage 持久化) |
-| 国际化 | i18next (中文 / English) |
-| 数学渲染 | KaTeX |
-| 测试 | Vitest |
-
-## 🔧 质量保障
-
-1. **科学建模** — AI 先将概念建模为结构化 JSON（公式、机理、约束），作为生成的科学护栏
-2. **HTML 生成** — 基于科学模型约束生成完整自包含 HTML 页面
-3. **质量验证** — 检查页面结构、禁止危险函数（`eval` / `new Function`）、限制外部脚本
-4. **自动修复** — 验证失败时自动触发一次修复重写
-5. **后处理** — 注入 KaTeX 渲染引擎，修正 LaTeX 分隔符语法
-
-## 🧩 Agent Skill
-
-本仓库同时提供一个独立的 Codex Skill：`mathviz-interactive-visualizer`。它不依赖本项目源码，只复用 MathViz 的核心方法论，帮助 Agent 生成、修复和校验自包含的数学/科学交互式 HTML 可视化页面。
-
-### 安装
+也可以独立安装 [mathviz-interactive-visualizer](skills/mathviz-interactive-visualizer/SKILL.md)。已安装 Codex 默认 skill-installer 时运行以下命令。
 
 ```bash
-python ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py --repo yangjinshi16-create/MathViz --path skills/mathviz-interactive-visualizer
+python ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py --repo stoneKY666/MathViz --path skills/mathviz-interactive-visualizer
 ```
 
-Windows 示例：
+重启 Codex 后输入「用 $mathviz-interactive-visualizer 制作一份可交互的单摆课件并校验」。
 
-```powershell
-python C:\Users\stone\.codex\skills\.system\skill-installer\scripts\install-skill-from-github.py --repo yangjinshi16-create/MathViz --path skills/mathviz-interactive-visualizer
-```
+## 一起完善课堂
 
-安装后重启 Codex，然后使用：
+下一批课件优先根据教师反馈选题。希望参与的老师可以提供教学难点、核对光路和公式，开发者可以补充交互和测试。欢迎 Star 收藏项目，或查看[贡献指南](CONTRIBUTING.md)、[更新记录](CHANGELOG.md)和[安全说明](SECURITY.md)。
 
-```text
-Use $mathviz-interactive-visualizer to create and validate a self-contained interactive HTML visualization for 傅里叶变换.
-```
-
-Skill 自带独立校验脚本，可用于检查生成结果：
-
-```bash
-node ~/.codex/skills/mathviz-interactive-visualizer/scripts/validate-mathviz-html.mjs ./example.html
-```
-
-## 📁 项目结构
-
-```
-.
-├── app/
-│   ├── api/
-│   │   ├── interactive/        # 核心生成 API (generate / validate / post-process)
-│   │   ├── server-providers/   # 服务端 Provider 配置
-│   │   └── verify-model/       # 模型连接验证
-│   └── interactive-agent/      # 主交互页面
-├── components/
-│   ├── settings/               # 设置面板 (Provider 管理、模型配置)
-│   └── ui/                     # 基础 UI 组件 (shadcn/ui)
-├── lib/
-│   ├── ai/                     # AI Provider 注册表 (11+ 服务商)
-│   ├── interactive/            # 核心生成管线 (service / llm / prompt / quality)
-│   ├── server/                 # 服务端工具 (SSRF 防护、模型解析)
-│   ├── store/                  # Zustand 状态管理
-│   └── i18n/                   # 国际化 (中/英)
-└── tests/                      # 单元测试 (Vitest)
-```
-
-## 🛠️ 开发命令
-
-```bash
-pnpm dev      # 开发服务器 (http://localhost:3000)
-pnpm build    # 生产构建 (standalone 输出)
-pnpm start    # 启动生产服务
-pnpm lint     # ESLint 代码检查
-pnpm test     # 运行单元测试
-```
-
-## 许可证
-
-[MIT](./LICENSE)
-
----
-
-# MathViz
-
-**Turn abstract math and science concepts into interactive animated visualizations.**
-
-Enter a concept name (e.g. "Fourier Transform"), and AI automatically generates a self-contained HTML page with animations, parameter controls, and KaTeX formula rendering.
-
-![MathViz Cover](./assets/封面.png)
-
-## Quick Start
-
-### Requirements
-
-- Node.js 18+
-- pnpm (recommended) or npm / yarn
-
-### Installation
-
-```bash
-git clone https://github.com/yangjinshi16-create/MathViz.git
-cd MathViz
-pnpm install
-pnpm dev
-```
-
-Open http://localhost:3000 to get started.
-
-**Live demo: https://futtcm0cbr4u.meoo.zone/**
-
-### Environment Variables (Optional)
-
-Create `.env.local` to configure server-side API keys (or configure directly in the UI):
-
-```env
-OPENAI_API_KEY=sk-your-key
-OPENAI_BASE_URL=https://api.openai.com/v1
-OPENAI_MODELS=gpt-4o,gpt-4o-mini
-DEFAULT_MODEL=openai:gpt-4o
-```
-
-## Usage
-
-1. Enter a **Concept Name** (required) — e.g. "Fourier Transform"
-2. Select an AI provider and model
-3. Enter your API Key
-4. Click "Generate"
-5. Preview and download the generated HTML
-
-Optional parameters: Subject, Concept Overview, Design Idea, Key Points, Language.
-
-## Quality Pipeline
-
-1. **Scientific Modeling** — AI structures concepts as scientific visualizations with constraints
-2. **HTML Generation** — Generates interactive animated HTML guided by the scientific model
-3. **Quality Validation** — Structural integrity and security checks
-4. **Auto-Repair** — One-shot repair loop on validation failure
-5. **Post-Processing** — KaTeX injection and LaTeX syntax correction
-
-## Agent Skill
-
-This repository also ships a standalone Codex Skill: `mathviz-interactive-visualizer`. It does not depend on the MathViz app source code; it packages the MathViz workflow as reusable agent guidance for generating, repairing, and validating self-contained interactive math/science HTML visualizations.
-
-Install it from GitHub:
-
-```bash
-python ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py --repo yangjinshi16-create/MathViz --path skills/mathviz-interactive-visualizer
-```
-
-Restart Codex after installation, then invoke it with:
-
-```text
-Use $mathviz-interactive-visualizer to create and validate a self-contained interactive HTML visualization for Fourier Transform.
-```
-
-The skill includes a standalone validator:
-
-```bash
-node ~/.codex/skills/mathviz-interactive-visualizer/scripts/validate-mathviz-html.mjs ./example.html
-```
-
-## License
-
-[MIT](./LICENSE)
+[MIT 许可证](LICENSE)

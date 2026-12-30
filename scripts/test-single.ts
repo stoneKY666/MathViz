@@ -5,6 +5,7 @@
  *          输出 HTML 长度、警告和诊断信息，结果保存至 results/test_single.json
  */
 
+import { postProcessInteractiveHtml } from '../lib/interactive/post-processor';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -26,7 +27,6 @@ if (fs.existsSync(envPath)) {
 
 console.log('[ENV CHECK]');
 console.log('OPENAI_BASE_URL:', process.env.OPENAI_BASE_URL);
-console.log('OPENAI_API_KEY:', process.env.OPENAI_API_KEY?.substring(0, 10) + '...');
 console.log('DEFAULT_MODEL:', process.env.DEFAULT_MODEL);
 
 async function main() {
@@ -51,11 +51,12 @@ async function main() {
   const deps = {
     aiCall: (system: string, user: string) => callLlmWithModelConfig(modelConfig, system, user),
     buildPrompt,
+    postProcessHtml: postProcessInteractiveHtml,
     parseJsonResponse,
     logger: {
-      info: (msg: string) => console.log('[INFO]', msg),
-      warn: (msg: string) => console.warn('[WARN]', msg),
-      error: (msg: string) => console.error('[ERROR]', msg),
+      info: (...msg: unknown[]) => console.log('[INFO]', ...msg),
+      warn: (...msg: unknown[]) => console.warn('[WARN]', ...msg),
+      error: (...msg: unknown[]) => console.error('[ERROR]', ...msg),
     },
   };
 

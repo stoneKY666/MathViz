@@ -6,8 +6,9 @@
  */
 
 const OpenAI = require('openai');
+if (!process.env.MIMO_API_KEY) throw new Error('Set MIMO_API_KEY to test MiMo');
 const c = new OpenAI({
-  apiKey: 'sk-c6ws6881h3xkwxhwj48q8ufxplghilcg37v13vtmbm2cmlx8',
+  apiKey: process.env.MIMO_API_KEY,
   baseURL: 'https://api.xiaomimimo.com/v1'
 });
 c.chat.completions.create({

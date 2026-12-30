@@ -34,7 +34,6 @@ const client = new OpenAI({
 
 async function testLlm() {
   console.log('Testing LLM HTML generation...');
-  console.log('API Key:', process.env.OPENAI_API_KEY?.substring(0, 10) + '...');
   console.log('Base URL:', process.env.OPENAI_BASE_URL);
 
   // Try simple prompt first
